@@ -1,0 +1,117 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://bmlt.app/schemas/formats.schema.json",
+  "title": "BMLT Formats Schema",
+  "description": "JSON Schema for BMLT GetFormats API response - Meeting format definitions",
+
+  "definitions": {
+    "FormatTypeEnum": {
+      "type": "string",
+      "description": "Category classification for meeting formats",
+      "enum": ["FC1", "FC2", "FC3", "O", "LANG"],
+      "enumDescriptions": {
+        "FC1": "Focus/Content - Discussion, topic, step, tradition, literature study formats",
+        "FC2": "Facility/Accessibility - Venue characteristics like wheelchair access, no smoking, virtual",
+        "FC3": "Attendance/Demographic - Participant restrictions like men, women, beginners, LGBTQ+",
+        "O": "Openness - Whether meeting is open to non-addicts or closed",
+        "LANG": "Language - Meeting language other than default"
+      }
+    },
+
+    "Format": {
+      "type": "object",
+      "description": "A meeting format definition",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique format identifier",
+          "pattern": "^[0-9]+$"
+        },
+        "key_string": {
+          "type": "string",
+          "description": "Short abbreviation code for the format (e.g., 'O', 'C', 'D', 'WC')",
+          "minLength": 1,
+          "maxLength": 10
+        },
+        "name_string": {
+          "type": "string",
+          "description": "Full name of the format (e.g., 'Open', 'Closed', 'Discussion')"
+        },
+        "description_string": {
+          "type": "string",
+          "description": "Detailed description of what the format means"
+        },
+        "lang": {
+          "type": "string",
+          "description": "Language code for this format definition",
+          "pattern": "^[a-z]{2}$",
+          "default": "en"
+        },
+        "world_id": {
+          "type": "string",
+          "description": "NAWS World Service format identifier"
+        },
+        "format_type_enum": {
+          "$ref": "#/definitions/FormatTypeEnum"
+        },
+        "root_server_uri": {
+          "type": "string",
+          "description": "URI of the root server",
+          "format": "uri"
+        }
+      },
+      "required": ["id", "key_string", "name_string"]
+    }
+  },
+
+  "type": "array",
+  "items": {
+    "$ref": "#/definitions/Format"
+  },
+  "description": "Array of format definitions from BMLT GetFormats API",
+
+  "examples": [
+    [
+      {
+        "id": "1",
+        "key_string": "O",
+        "name_string": "Open",
+        "description_string": "This meeting is open to addicts and non-addicts alike.",
+        "lang": "en",
+        "world_id": "OPEN",
+        "format_type_enum": "O",
+        "root_server_uri": "https://bmlt.sezf.org/main_server/"
+      },
+      {
+        "id": "2",
+        "key_string": "C",
+        "name_string": "Closed",
+        "description_string": "This meeting is closed to non-addicts.",
+        "lang": "en",
+        "world_id": "CLOSED",
+        "format_type_enum": "O",
+        "root_server_uri": "https://bmlt.sezf.org/main_server/"
+      },
+      {
+        "id": "3",
+        "key_string": "D",
+        "name_string": "Discussion",
+        "description_string": "This meeting invites participation by all attendees.",
+        "lang": "en",
+        "world_id": "DISC",
+        "format_type_enum": "FC1",
+        "root_server_uri": "https://bmlt.sezf.org/main_server/"
+      },
+      {
+        "id": "4",
+        "key_string": "WC",
+        "name_string": "Wheelchair",
+        "description_string": "This meeting is wheelchair accessible.",
+        "lang": "en",
+        "world_id": "WCHR",
+        "format_type_enum": "FC2",
+        "root_server_uri": "https://bmlt.sezf.org/main_server/"
+      }
+    ]
+  ]
+}

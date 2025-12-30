@@ -1,0 +1,83 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://bmlt.app/schemas/field-keys.schema.json",
+  "title": "BMLT Field Keys Schema",
+  "description": "JSON Schema for BMLT GetFieldKeys API response - Available meeting field definitions",
+
+  "definitions": {
+    "FieldKey": {
+      "type": "object",
+      "description": "A field key definition describing an available meeting data field",
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "The field key name used in API requests and responses",
+          "enum": [
+            "id_bigint",
+            "worldid_mixed",
+            "service_body_bigint",
+            "weekday_tinyint",
+            "venue_type",
+            "start_time",
+            "duration_time",
+            "time_zone",
+            "formats",
+            "lang_enum",
+            "longitude",
+            "latitude",
+            "comments",
+            "virtual_meeting_additional_info",
+            "location_city_subsection",
+            "virtual_meeting_link",
+            "phone_meeting_number",
+            "location_nation",
+            "location_postal_code_1",
+            "location_province",
+            "location_sub_province",
+            "location_municipality",
+            "location_neighborhood",
+            "location_street",
+            "location_info",
+            "location_text",
+            "meeting_name",
+            "bus_lines",
+            "train_lines"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "description": "Human-readable description of the field"
+        }
+      },
+      "required": ["key", "description"]
+    }
+  },
+
+  "type": "array",
+  "items": {
+    "$ref": "#/definitions/FieldKey"
+  },
+  "description": "Array of field key definitions from BMLT GetFieldKeys API",
+
+  "examples": [
+    [
+      {"key": "id_bigint", "description": "ID"},
+      {"key": "worldid_mixed", "description": "World ID"},
+      {"key": "service_body_bigint", "description": "Service Body ID"},
+      {"key": "weekday_tinyint", "description": "Weekday"},
+      {"key": "venue_type", "description": "Venue Type"},
+      {"key": "start_time", "description": "Start Time"},
+      {"key": "duration_time", "description": "Duration"},
+      {"key": "time_zone", "description": "Time Zone"},
+      {"key": "formats", "description": "Formats"},
+      {"key": "meeting_name", "description": "Meeting Name"},
+      {"key": "location_text", "description": "Location Name"},
+      {"key": "location_street", "description": "Street Address"},
+      {"key": "location_municipality", "description": "City"},
+      {"key": "location_province", "description": "State"},
+      {"key": "location_postal_code_1", "description": "Zip Code"},
+      {"key": "latitude", "description": "Latitude"},
+      {"key": "longitude", "description": "Longitude"}
+    ]
+  ]
+}

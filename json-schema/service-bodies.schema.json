@@ -1,0 +1,211 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://bmlt.app/schemas/service-bodies.schema.json",
+  "title": "BMLT Service Bodies Schema",
+  "description": "JSON Schema definitions for BMLT service body hierarchy",
+
+  "definitions": {
+    "BaseServiceBody": {
+      "type": "object",
+      "description": "Base schema for all service body types",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the service body",
+          "pattern": "^[0-9]+$"
+        },
+        "parent_id": {
+          "type": "string",
+          "description": "ID of the parent service body (0 for top-level)",
+          "pattern": "^[0-9]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the service body",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the service body"
+        },
+        "type": {
+          "type": "string",
+          "description": "Type code for the service body"
+        },
+        "url": {
+          "type": "string",
+          "description": "Website URL for the service body",
+          "format": "uri"
+        },
+        "helpline": {
+          "type": "string",
+          "description": "Helpline phone number"
+        },
+        "world_id": {
+          "type": "string",
+          "description": "NAWS World Service identifier"
+        }
+      },
+      "required": ["id", "parent_id", "name", "type"]
+    },
+
+    "ZonalForum": {
+      "allOf": [
+        { "$ref": "#/definitions/BaseServiceBody" },
+        {
+          "type": "object",
+          "description": "Zonal Forum - Top level of the service body hierarchy. Coordinates multiple regions across multi-state jurisdictions.",
+          "properties": {
+            "type": {
+              "const": "ZF",
+              "description": "Type code for Zonal Forum"
+            },
+            "parent_id": {
+              "const": "0",
+              "description": "Zonal Forums are top-level and have no parent"
+            },
+            "world_id": {
+              "type": "string",
+              "description": "NAWS World Service identifier for Zonal Forums",
+              "pattern": "^ZN[0-9]+$"
+            }
+          },
+          "required": ["id", "parent_id", "name", "type"]
+        }
+      ],
+      "examples": [
+        {
+          "id": "42",
+          "parent_id": "0",
+          "name": "Southeastern Zonal Forum",
+          "description": "",
+          "type": "ZF",
+          "url": "https://sezf.org",
+          "helpline": "",
+          "world_id": "ZN080"
+        }
+      ]
+    },
+
+    "Region": {
+      "allOf": [
+        { "$ref": "#/definitions/BaseServiceBody" },
+        {
+          "type": "object",
+          "description": "Region - Mid-level of the service body hierarchy. Coordinates multiple areas within a geographic region, typically state or multi-county level.",
+          "properties": {
+            "type": {
+              "const": "RS",
+              "description": "Type code for Regional Service"
+            },
+            "parent_id": {
+              "type": "string",
+              "description": "ID of the parent Zonal Forum",
+              "pattern": "^[1-9][0-9]*$"
+            },
+            "world_id": {
+              "type": "string",
+              "description": "NAWS World Service identifier for Regions",
+              "pattern": "^RG[0-9]+$"
+            }
+          },
+          "required": ["id", "parent_id", "name", "type"]
+        }
+      ],
+      "examples": [
+        {
+          "id": "20",
+          "parent_id": "42",
+          "name": "South Florida Region",
+          "description": "South Florida Region",
+          "type": "RS",
+          "url": "https://sfrna.net",
+          "helpline": "844-623-5674",
+          "world_id": "RG633"
+        }
+      ]
+    },
+
+    "Area": {
+      "allOf": [
+        { "$ref": "#/definitions/BaseServiceBody" },
+        {
+          "type": "object",
+          "description": "Area - Local level of the service body hierarchy. Serves a defined geographic territory, typically county or city level.",
+          "properties": {
+            "type": {
+              "const": "AS",
+              "description": "Type code for Area Service"
+            },
+            "parent_id": {
+              "type": "string",
+              "description": "ID of the parent Region",
+              "pattern": "^[1-9][0-9]*$"
+            },
+            "world_id": {
+              "type": "string",
+              "description": "NAWS World Service identifier for Areas",
+              "pattern": "^AR[0-9]+$"
+            }
+          },
+          "required": ["id", "parent_id", "name", "type"]
+        }
+      ],
+      "examples": [
+        {
+          "id": "9",
+          "parent_id": "20",
+          "name": "Unity Springs Area",
+          "description": "Unity Springs Area",
+          "type": "AS",
+          "url": "http://www.unityspringsna.org",
+          "helpline": "386-463-8386",
+          "world_id": "AR63340"
+        }
+      ]
+    },
+
+    "MetroArea": {
+      "allOf": [
+        { "$ref": "#/definitions/BaseServiceBody" },
+        {
+          "type": "object",
+          "description": "Metro Area - Alternative local level service body for metropolitan areas.",
+          "properties": {
+            "type": {
+              "const": "MA",
+              "description": "Type code for Metro Area"
+            },
+            "parent_id": {
+              "type": "string",
+              "description": "ID of the parent Region",
+              "pattern": "^[1-9][0-9]*$"
+            },
+            "world_id": {
+              "type": "string",
+              "description": "NAWS World Service identifier for Metro Areas",
+              "pattern": "^AR[0-9]+$"
+            }
+          },
+          "required": ["id", "parent_id", "name", "type"]
+        }
+      ]
+    },
+
+    "ServiceBody": {
+      "oneOf": [
+        { "$ref": "#/definitions/ZonalForum" },
+        { "$ref": "#/definitions/Region" },
+        { "$ref": "#/definitions/Area" },
+        { "$ref": "#/definitions/MetroArea" }
+      ],
+      "description": "A service body of any type in the hierarchy"
+    }
+  },
+
+  "type": "array",
+  "items": {
+    "$ref": "#/definitions/ServiceBody"
+  },
+  "description": "Array of service bodies from BMLT GetServiceBodies API"
+}

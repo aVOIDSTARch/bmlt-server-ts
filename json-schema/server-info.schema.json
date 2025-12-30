@@ -1,0 +1,177 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://bmlt.app/schemas/server-info.schema.json",
+  "title": "BMLT Server Info Schema",
+  "description": "JSON Schema for BMLT GetServerInfo API response - Server configuration and capabilities",
+
+  "definitions": {
+    "ServerInfo": {
+      "type": "object",
+      "description": "Server configuration and metadata",
+      "properties": {
+        "version": {
+          "type": "string",
+          "description": "BMLT server version (e.g., '4.0.4')",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "versionInt": {
+          "type": "string",
+          "description": "Integer representation of version for comparison (e.g., '4000004')",
+          "pattern": "^[0-9]+$"
+        },
+        "dbVersion": {
+          "type": "string",
+          "description": "Database schema version identifier"
+        },
+        "dbPrefix": {
+          "type": "string",
+          "description": "Database table prefix"
+        },
+        "phpVersion": {
+          "type": "string",
+          "description": "PHP version running the server"
+        },
+        "commit": {
+          "type": "string",
+          "description": "Git commit hash of the deployed version",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "langs": {
+          "type": "string",
+          "description": "Comma-separated list of supported language codes"
+        },
+        "nativeLang": {
+          "type": "string",
+          "description": "Default/native language code",
+          "pattern": "^[a-z]{2}$"
+        },
+        "charSet": {
+          "type": "string",
+          "description": "Character encoding (typically UTF-8)",
+          "default": "UTF-8"
+        },
+        "regionBias": {
+          "type": "string",
+          "description": "Geographic region bias for geocoding (e.g., 'us')"
+        },
+        "centerLatitude": {
+          "type": "string",
+          "description": "Default map center latitude"
+        },
+        "centerLongitude": {
+          "type": "string",
+          "description": "Default map center longitude"
+        },
+        "centerZoom": {
+          "type": "string",
+          "description": "Default map zoom level"
+        },
+        "distanceUnits": {
+          "type": "string",
+          "description": "Distance unit preference",
+          "enum": ["mi", "km"]
+        },
+        "defaultDuration": {
+          "type": "string",
+          "description": "Default meeting duration in HH:MM:SS format",
+          "pattern": "^[0-9]+:[0-5][0-9]:[0-5][0-9]$"
+        },
+        "semanticAdmin": {
+          "type": "string",
+          "description": "Whether semantic admin interface is enabled",
+          "enum": ["0", "1"]
+        },
+        "emailEnabled": {
+          "type": "string",
+          "description": "Whether email functionality is enabled",
+          "enum": ["0", "1"]
+        },
+        "emailIncludesServiceBodies": {
+          "type": "string",
+          "description": "Whether emails include service body information",
+          "enum": ["0", "1"]
+        },
+        "changesPerMeeting": {
+          "type": "string",
+          "description": "Number of change history entries to retain per meeting"
+        },
+        "default_closed_status": {
+          "type": "boolean",
+          "description": "Whether new meetings default to closed status"
+        },
+        "auto_geocoding_enabled": {
+          "type": "boolean",
+          "description": "Whether automatic geocoding is enabled"
+        },
+        "county_auto_geocoding_enabled": {
+          "type": "boolean",
+          "description": "Whether county auto-geocoding is enabled"
+        },
+        "zip_auto_geocoding_enabled": {
+          "type": "boolean",
+          "description": "Whether ZIP code auto-geocoding is enabled"
+        },
+        "aggregator_mode_enabled": {
+          "type": "boolean",
+          "description": "Whether aggregator mode is enabled for multi-server setups"
+        },
+        "meeting_states_and_provinces": {
+          "type": "string",
+          "description": "Comma-separated list of states/provinces with meetings"
+        },
+        "meeting_counties_and_sub_provinces": {
+          "type": "string",
+          "description": "Comma-separated list of counties with meetings"
+        },
+        "available_keys": {
+          "type": "string",
+          "description": "Comma-separated list of available data field keys"
+        },
+        "google_api_key": {
+          "type": "string",
+          "description": "Google API key for maps/geocoding (may be partially masked)"
+        }
+      },
+      "required": ["version", "versionInt", "nativeLang", "charSet"]
+    }
+  },
+
+  "type": "array",
+  "items": {
+    "$ref": "#/definitions/ServerInfo"
+  },
+  "minItems": 1,
+  "maxItems": 1,
+  "description": "Single-element array containing server info from BMLT GetServerInfo API",
+
+  "examples": [
+    [
+      {
+        "version": "4.0.4",
+        "versionInt": "4000004",
+        "dbVersion": "2025_11_11_174719_trim_user_whitespace",
+        "dbPrefix": "sezf5",
+        "phpVersion": "8.2.28",
+        "commit": "b0f96919e092609ff288dd45ac34bd241a9600bd",
+        "langs": "de,dk,en,es,fa,fr,it,pl,pt,ru,sv",
+        "nativeLang": "en",
+        "charSet": "UTF-8",
+        "regionBias": "us",
+        "centerLatitude": "36.065752051707",
+        "centerLongitude": "-79.793701171875",
+        "centerZoom": "10",
+        "distanceUnits": "mi",
+        "defaultDuration": "1:00:00",
+        "semanticAdmin": "1",
+        "emailEnabled": "0",
+        "emailIncludesServiceBodies": "0",
+        "changesPerMeeting": "5",
+        "default_closed_status": true,
+        "auto_geocoding_enabled": true,
+        "county_auto_geocoding_enabled": true,
+        "zip_auto_geocoding_enabled": true,
+        "aggregator_mode_enabled": false
+      }
+    ]
+  ]
+}

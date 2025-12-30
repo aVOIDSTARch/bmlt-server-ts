@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://bmlt.app/schemas/coverage-area.schema.json",
+  "title": "BMLT Coverage Area Schema",
+  "description": "JSON Schema for BMLT GetCoverageArea API response - Geographic bounding box of all meetings",
+
+  "definitions": {
+    "CoverageArea": {
+      "type": "object",
+      "description": "Geographic bounding box encompassing all meetings on the server",
+      "properties": {
+        "nw_corner_longitude": {
+          "type": "string",
+          "description": "Northwest corner longitude (western boundary)",
+          "pattern": "^-?[0-9]+\\.?[0-9]*$"
+        },
+        "nw_corner_latitude": {
+          "type": "string",
+          "description": "Northwest corner latitude (northern boundary)",
+          "pattern": "^-?[0-9]+\\.?[0-9]*$"
+        },
+        "se_corner_longitude": {
+          "type": "string",
+          "description": "Southeast corner longitude (eastern boundary)",
+          "pattern": "^-?[0-9]+\\.?[0-9]*$"
+        },
+        "se_corner_latitude": {
+          "type": "string",
+          "description": "Southeast corner latitude (southern boundary)",
+          "pattern": "^-?[0-9]+\\.?[0-9]*$"
+        }
+      },
+      "required": [
+        "nw_corner_longitude",
+        "nw_corner_latitude",
+        "se_corner_longitude",
+        "se_corner_latitude"
+      ]
+    }
+  },
+
+  "type": "array",
+  "items": {
+    "$ref": "#/definitions/CoverageArea"
+  },
+  "minItems": 1,
+  "maxItems": 1,
+  "description": "Single-element array containing the geographic coverage area from BMLT GetCoverageArea API",
+
+  "examples": [
+    [
+      {
+        "nw_corner_longitude": "-106.5348379",
+        "nw_corner_latitude": "38.7945952",
+        "se_corner_longitude": "-60.7271083",
+        "se_corner_latitude": "10.1726037"
+      }
+    ]
+  ]
+}

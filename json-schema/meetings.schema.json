@@ -1,0 +1,205 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://bmlt.app/schemas/meetings.schema.json",
+  "title": "BMLT Meetings Schema",
+  "description": "JSON Schema for BMLT GetSearchResults API response - Meeting data",
+
+  "definitions": {
+    "Meeting": {
+      "type": "object",
+      "description": "A single NA meeting record",
+      "properties": {
+        "id_bigint": {
+          "type": "string",
+          "description": "Unique meeting identifier",
+          "pattern": "^[0-9]+$"
+        },
+        "worldid_mixed": {
+          "type": "string",
+          "description": "NAWS World Service meeting identifier"
+        },
+        "shared_group_id_bigint": {
+          "type": "string",
+          "description": "Shared group identifier for linked meetings"
+        },
+        "service_body_bigint": {
+          "type": "string",
+          "description": "ID of the service body this meeting belongs to",
+          "pattern": "^[0-9]+$"
+        },
+        "service_body_name": {
+          "type": "string",
+          "description": "Name of the service body"
+        },
+        "weekday_tinyint": {
+          "type": "string",
+          "description": "Day of week (1=Sunday, 2=Monday, ..., 7=Saturday)",
+          "enum": ["1", "2", "3", "4", "5", "6", "7"]
+        },
+        "venue_type": {
+          "type": "string",
+          "description": "Type of venue (1=In-Person, 2=Virtual, 3=Hybrid)",
+          "enum": ["1", "2", "3"]
+        },
+        "start_time": {
+          "type": "string",
+          "description": "Meeting start time in HH:MM:SS format",
+          "pattern": "^([01]?[0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$"
+        },
+        "duration_time": {
+          "type": "string",
+          "description": "Meeting duration in HH:MM:SS format",
+          "pattern": "^([01]?[0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$"
+        },
+        "time_zone": {
+          "type": "string",
+          "description": "IANA time zone identifier (e.g., America/New_York)"
+        },
+        "formats": {
+          "type": "string",
+          "description": "Comma-separated list of format codes (e.g., 'O,D,WC')"
+        },
+        "format_shared_id_list": {
+          "type": "string",
+          "description": "Comma-separated list of format IDs"
+        },
+        "lang_enum": {
+          "type": "string",
+          "description": "Language code (e.g., 'en' for English)",
+          "default": "en"
+        },
+        "longitude": {
+          "type": "string",
+          "description": "Geographic longitude coordinate",
+          "pattern": "^-?[0-9]+\\.?[0-9]*$"
+        },
+        "latitude": {
+          "type": "string",
+          "description": "Geographic latitude coordinate",
+          "pattern": "^-?[0-9]+\\.?[0-9]*$"
+        },
+        "distance_in_km": {
+          "type": "string",
+          "description": "Distance from search point in kilometers (when geo-search is used)"
+        },
+        "distance_in_miles": {
+          "type": "string",
+          "description": "Distance from search point in miles (when geo-search is used)"
+        },
+        "email_contact": {
+          "type": "string",
+          "description": "Obfuscated email contact indicator"
+        },
+        "published": {
+          "type": "string",
+          "description": "Publication status (1=published, 0=unpublished)",
+          "enum": ["0", "1"]
+        },
+        "root_server_uri": {
+          "type": "string",
+          "description": "URI of the root server",
+          "format": "uri"
+        },
+        "contact_phone_1": {
+          "type": "string",
+          "description": "Primary contact phone number"
+        },
+        "contact_phone_2": {
+          "type": "string",
+          "description": "Secondary contact phone number"
+        },
+        "contact_email_1": {
+          "type": "string",
+          "description": "Primary contact email"
+        },
+        "contact_email_2": {
+          "type": "string",
+          "description": "Secondary contact email"
+        },
+        "contact_name_1": {
+          "type": "string",
+          "description": "Primary contact name"
+        },
+        "contact_name_2": {
+          "type": "string",
+          "description": "Secondary contact name"
+        },
+        "comments": {
+          "type": "string",
+          "description": "Additional comments about the meeting"
+        },
+        "virtual_meeting_additional_info": {
+          "type": "string",
+          "description": "Additional info for virtual meetings (e.g., password, instructions)"
+        },
+        "virtual_meeting_link": {
+          "type": "string",
+          "description": "URL for virtual meeting platform"
+        },
+        "phone_meeting_number": {
+          "type": "string",
+          "description": "Phone dial-in number for phone meetings"
+        },
+        "meeting_name": {
+          "type": "string",
+          "description": "Name of the meeting"
+        },
+        "location_text": {
+          "type": "string",
+          "description": "Name of the venue/location"
+        },
+        "location_info": {
+          "type": "string",
+          "description": "Additional location information (e.g., room number, entrance instructions)"
+        },
+        "location_street": {
+          "type": "string",
+          "description": "Street address"
+        },
+        "location_neighborhood": {
+          "type": "string",
+          "description": "Neighborhood name"
+        },
+        "location_city_subsection": {
+          "type": "string",
+          "description": "Borough or city subsection"
+        },
+        "location_municipality": {
+          "type": "string",
+          "description": "City or municipality name"
+        },
+        "location_sub_province": {
+          "type": "string",
+          "description": "County or sub-province"
+        },
+        "location_province": {
+          "type": "string",
+          "description": "State or province code"
+        },
+        "location_postal_code_1": {
+          "type": "string",
+          "description": "ZIP or postal code"
+        },
+        "location_nation": {
+          "type": "string",
+          "description": "Country/nation name"
+        },
+        "bus_lines": {
+          "type": "string",
+          "description": "Nearby bus lines for transportation"
+        },
+        "train_lines": {
+          "type": "string",
+          "description": "Nearby train lines for transportation"
+        }
+      },
+      "required": ["id_bigint", "service_body_bigint", "weekday_tinyint", "start_time"]
+    }
+  },
+
+  "type": "array",
+  "items": {
+    "$ref": "#/definitions/Meeting"
+  },
+  "description": "Array of meetings from BMLT GetSearchResults API"
+}

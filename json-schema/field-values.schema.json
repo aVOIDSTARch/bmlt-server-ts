@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://bmlt.app/schemas/field-values.schema.json",
+  "title": "BMLT Field Values Schema",
+  "description": "JSON Schema for BMLT GetFieldValues API response - Distinct values for a meeting field with associated meeting IDs",
+
+  "definitions": {
+    "FieldValueEntry": {
+      "type": "object",
+      "description": "A distinct field value with associated meeting IDs",
+      "properties": {
+        "formats": {
+          "type": "string",
+          "description": "Comma-separated format IDs or 'NULL' for meetings without formats"
+        },
+        "ids": {
+          "type": "string",
+          "description": "Comma-separated meeting IDs that have this field value"
+        }
+      },
+      "additionalProperties": {
+        "type": "string",
+        "description": "Dynamic field name based on the meeting_key parameter used in the request"
+      }
+    },
+
+    "FieldValuesResponse": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/FieldValueEntry"
+      },
+      "description": "Array of distinct field values with their associated meeting IDs"
+    }
+  },
+
+  "type": "array",
+  "items": {
+    "$ref": "#/definitions/FieldValueEntry"
+  },
+  "description": "Array of field value entries from BMLT GetFieldValues API. The field name in each object corresponds to the meeting_key parameter used in the request.",
+
+  "examples": [
+    [
+      {
+        "formats": "1,3,12,17,27,30",
+        "ids": "30"
+      },
+      {
+        "formats": "1,3,17",
+        "ids": "506,5742"
+      },
+      {
+        "formats": "NULL",
+        "ids": "100,200,300"
+      }
+    ]
+  ]
+}
